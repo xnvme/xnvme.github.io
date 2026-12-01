@@ -593,21 +593,11 @@ with the series, and the CI runs the backend there, on an emulated AMD GPU.</p>
 </section>
 <section id="sec-platforms-linux-async-io-uring-dmabuf-iommu">
 <span id="iommu"></span><h2>IOMMU<a class="headerlink" href="#sec-platforms-linux-async-io-uring-dmabuf-iommu" title="Link to this heading">#</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">dma-buf</span></code> exported by CUDA and HIP holds physical addresses. When an IOMMU
-translates for the NVMe device, <code class="docutils literal notranslate"><span class="pre">xnvme_buf_register()</span></code> maps those addresses into
-the IOMMU domain of the device at IOVA == physical address.</p>
-<p>This needs the <code class="docutils literal notranslate"><span class="pre">dmabuf-import</span></code> and <code class="docutils literal notranslate"><span class="pre">iommu-map-pa</span></code> kernel modules, see
-<a class="reference internal" href="../../backends/upcie/cuda.html#sec-backends-upcie-cuda-kernel"><span class="std std-ref">Kernel Module</span></a> and <a class="reference internal" href="../../backends/upcie/cuda.html#sec-backends-upcie-cuda-iommu"><span class="std std-ref">Enforcing IOMMU</span></a>.
-Without them <code class="docutils literal notranslate"><span class="pre">xnvme_buf_register()</span></code> fails. Alternatively, boot with <code class="docutils literal notranslate"><span class="pre">iommu=pt</span></code>,
-<code class="docutils literal notranslate"><span class="pre">amd_iommu=off</span></code> or <code class="docutils literal notranslate"><span class="pre">intel_iommu=off</span></code>. The IOMMU group is read from the
-controller of the namespace; where it cannot be found, as for the head of a
-native-multipath namespace, while IOMMU groups exist, <code class="docutils literal notranslate"><span class="pre">xnvme_buf_register()</span></code>
-fails with <code class="docutils literal notranslate"><span class="pre">-ENODEV</span></code> rather than map without the IOMMU.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">dma-buf</span></code> must be physically contiguous. See
-<a class="reference internal" href="../../backends/upcie/cuda.html#sec-backends-upcie-cuda-iommu"><span class="std std-ref">Enforcing IOMMU</span></a> for caveats of <code class="docutils literal notranslate"><span class="pre">iommu-map-pa</span></code>.</p>
-</div>
+<p>When an IOMMU translates for the NVMe device, the exporter of the <code class="docutils literal notranslate"><span class="pre">dma-buf</span></code>
+maps the GPU memory into the IOMMU domain of the device as the kernel NVMe
+driver attaches to it. No other kernel module is needed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">amdgpu</span></code> does this, and so does the NVIDIA open kernel module from 610.43.02.
+Tested with 620.70.10.</p>
 </section>
 </section>
 
