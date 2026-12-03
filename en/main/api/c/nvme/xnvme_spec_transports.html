@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>libxnvme_spec_transports.h &#8212; xNVMe v0.8.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/theme_overrides.css?v=cf061042" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=17a23d02"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/c/nvme/xnvme_spec_transports';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://xnvme.io/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="libxnvme_topology.h" href="xnvme_topology.html" />
+    <link rel="prev" title="libxnvme_spec.h" href="xnvme_spec.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="v0.8.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../../../_static/xnvme.svg" class="logo__image only-light" alt="xNVMe v0.8.1 documentation - Home"/>
+    <img src="../../../_static/xnvme.svg" class="logo__image only-dark pst-js-only" alt="xNVMe v0.8.1 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../toolchain/index.html">
+    Toolchain
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorial/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../material/index.html">
+    Material
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../toolchain/index.html">
+    Toolchain
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../background/index.html">
+    Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tools/index.html">
+    Tools
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorial/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../material/index.html">
+    Material
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing/index.html">
+    Contributing
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">C</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../core/index.html">Core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_buf.html">libxnvme_buf.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_cmd.html">libxnvme_cmd.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_dev.html">libxnvme_dev.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_driver.html">libxnvme_driver.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_geo.html">libxnvme_geo.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_ident.html">libxnvme_ident.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_opts.html">libxnvme_opts.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_queue.html">libxnvme_queue.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core/xnvme_scan.html">libxnvme_scan.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">NVMe</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="xnvme_adm.html">libxnvme_adm.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_cplane.html">libxnvme_cplane.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_kvs.html">libxnvme_kvs.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_nvm.html">libxnvme_nvm.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_pi.html">libxnvme_pi.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_spec.html">libxnvme_spec.h</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">libxnvme_spec_transports.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_topology.html">libxnvme_topology.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xnvme_znd.html">libxnvme_znd.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../file/index.html">File</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../file/xnvme_file.html">libxnvme_file.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../file/xnvme_spec_fs.html">libxnvme_spec_fs.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../util/index.html">Utilities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_be.html">libxnvme_be.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_compat.html">libxnvme_compat.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_libconf.html">libxnvme_libconf.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_pp.html">libxnvme_pp.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_util.html">libxnvme_util.h</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/xnvme_ver.html">libxnvme_ver.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cli/index.html">Command-line Interface (CLI)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cli/xnvme_cli.html">libxnvme_cli.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../gpu/index.html">GPU-Resident Queue API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../gpu/xnvme_cuda.html">libxnvme_cuda.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples/index.html">API Code Examples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../python/index.html">Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rust/index.html">Rust</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">C</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">NVMe</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">libxnvme_spec_transports.h</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sec-api-c-xnvme-spec-transports">
+<span id="libxnvme-spec-transports-h"></span><span id="libxnvme_spec_transportsh"></span><h1>libxnvme_spec_transports.h<a class="headerlink" href="#sec-api-c-xnvme-spec-transports" title="Link to this heading">#</a></h1>
+<section id="sec-api-c-xnvme-spec-transports-enum">
+<span id="enums"></span><h2>Enums<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum" title="Link to this heading">#</a></h2>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-address-family">
+<span id="xnvme-spec-address-family"></span><span id="xnvme_spec_address_family"></span><h3>xnvme_spec_address_family<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-address-family" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_address_family</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV4">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920a727be6599c4af05fdcb396e65c34fa92"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_AF_IPV4</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV4" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV6">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920afa68e8fd76d954e5fb227f1e9eac0240"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_AF_IPV6</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV6" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family.XNVME_SPEC_AF_IB">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920aeba34c11741f3b6a2c743c32a824a9ee"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_AF_IB</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IB" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family.XNVME_SPEC_AF_FC">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920adaabc3317b389866cd59a15a55681fe0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_AF_FC</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_FC" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_address_family.XNVME_SPEC_AF_INTRA_HOST">
+<span class="target" id="libxnvme__spec__transports_8h_1a4295136aa10ef6478b9e6e453eb2e920a8cbc2cd8420e7d0d633c6e0a8bdfb014"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_AF_INTRA_HOST</span></span></span><a class="headerlink" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_INTRA_HOST" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-subtype">
+<span id="xnvme-spec-subtype"></span><span id="xnvme_spec_subtype"></span><h3>xnvme_spec_subtype<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-subtype" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_subtype">
+<span class="target" id="libxnvme__spec__transports_8h_1a956d5bdff6a56fc93a709985b30f77aa"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_subtype</span></span></span><a class="headerlink" href="#c.xnvme_spec_subtype" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_REFERRAL">
+<span class="target" id="libxnvme__spec__transports_8h_1a956d5bdff6a56fc93a709985b30f77aaad9d6c1ad53b193e20ef90c3d874258d3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_SUBTYPE_REFERRAL</span></span></span><a class="headerlink" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_REFERRAL" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_NVM">
+<span class="target" id="libxnvme__spec__transports_8h_1a956d5bdff6a56fc93a709985b30f77aaa207c6454eb2890e705ec7aed7a2a92f1"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_SUBTYPE_NVM</span></span></span><a class="headerlink" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_NVM" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_DISCOVERY">
+<span class="target" id="libxnvme__spec__transports_8h_1a956d5bdff6a56fc93a709985b30f77aaa732c2974d4a0bc0d9b6cb0d26f7e0f15"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_SUBTYPE_DISCOVERY</span></span></span><a class="headerlink" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_DISCOVERY" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transport-type">
+<span id="xnvme-spec-transport-type"></span><span id="xnvme_spec_transport_type"></span><h3>xnvme_spec_transport_type<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transport-type" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_transport_type">
+<span class="target" id="libxnvme__spec__transports_8h_1a5447fc36517eca041f6d61beff7730bb"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transport_type</span></span></span><a class="headerlink" href="#c.xnvme_spec_transport_type" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_RDMA">
+<span class="target" id="libxnvme__spec__transports_8h_1a5447fc36517eca041f6d61beff7730bba556ebfa76fb6ecd787f2fd6c62213cbe"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORT_RDMA</span></span></span><a class="headerlink" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_RDMA" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_FC">
+<span class="target" id="libxnvme__spec__transports_8h_1a5447fc36517eca041f6d61beff7730bba232604617120f4a14263027a78047313"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORT_FC</span></span></span><a class="headerlink" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_FC" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_TCP">
+<span class="target" id="libxnvme__spec__transports_8h_1a5447fc36517eca041f6d61beff7730bba6ef32d79c5617c4310d29cf3292b2b5e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORT_TCP</span></span></span><a class="headerlink" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_TCP" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_INTRAHOST">
+<span class="target" id="libxnvme__spec__transports_8h_1a5447fc36517eca041f6d61beff7730bba3a90f249d162e1cb01c3f847913f5841"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORT_INTRAHOST</span></span></span><a class="headerlink" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_INTRAHOST" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-command-type">
+<span id="xnvme-spec-transports-command-type"></span><span id="xnvme_spec_transports_command_type"></span><h3>xnvme_spec_transports_command_type<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-command-type" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_command_type</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28a9f4088d091357c5688eb8af16b7fcc40"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28aa271c489d102fa3acf87e438ee31243a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28ab35f2b426d24014381a8925acb538f93"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28a0f88ca03e8c4009fc15558df20534839"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28ad7a94264771b8dc70f0d92c5ed5418e9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28afd1c38eddf8f71c5b862bd73c3041974"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28a92bcd3ed07bbdfe5a84b722eab3a1368"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END">
+<span class="target" id="libxnvme__spec__transports_8h_1a3bf45a6e7708fd3372b54bd9246b7b28a6b85b1b6729d95db400d8705647440cb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-opcode">
+<span id="xnvme-spec-transports-opcode"></span><span id="xnvme_spec_transports_opcode"></span><h3>xnvme_spec_transports_opcode<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-opcode" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_opcode">
+<span class="target" id="libxnvme__spec__transports_8h_1ab0bf1bd83486c68ac736d22c56b41970"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_opcode</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_opcode" title="Link to this definition">#</a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_opcode.XNVME_SPEC_TRANSPORTS_OPC">
+<span class="target" id="libxnvme__spec__transports_8h_1ab0bf1bd83486c68ac736d22c56b41970afd1d90e1cedf41d573261bb3597630a2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_OPC</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_opcode.XNVME_SPEC_TRANSPORTS_OPC" title="Link to this definition">#</a><br /></dt>
+<dd><p>XNVME_SPEC_TRANSPORTS_OPC. </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-property">
+<span id="xnvme-spec-transports-property"></span><span id="xnvme_spec_transports_property"></span><h3>xnvme_spec_transports_property<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-property" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2f"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_property</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property" title="Link to this definition">#</a><br /></dt>
+<dd><p>Controller property offsets, reached over Transports Property Get / Property Set. </p>
+<p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CAP">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa67fde5423088680e9e1f7a2efffac090"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CAP</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CAP" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_VS">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa5392783af11e5e31be8799fb12052c43"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_VS</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_VS" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CC">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2faba5f3a921128c4dbe91451c0ff6058fb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CC</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CC" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CSTS">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa225a08529866b041ff00b73aa02f1e5c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CSTS</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CSTS" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSR">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa4fe3f5936506d69de0a23224227cf403"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_NSSR</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSR" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSD">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fae94f03c73ef96489216ce47225ec480f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_NSSD</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSD" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CRTO">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa19df4d5a242c0aa3e62729ecfee06c34"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CRTO</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CRTO" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fa6e327b0f4c4ba02118743f0e17f8957b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR">
+<span class="target" id="libxnvme__spec__transports_8h_1a4a1beb5ded2b0ffe5325a21801471b2fab7980afdb38268e2026b847ce5d230d0"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-psdt">
+<span id="xnvme-spec-transports-psdt"></span><span id="xnvme_spec_transports_psdt"></span><h3>xnvme_spec_transports_psdt<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-psdt" title="Link to this heading">#</a></h3>
+<dl class="c enum">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_psdt">
+<span class="target" id="libxnvme__spec__transports_8h_1ae9b48d8063ca7109ffcb2c13e0496d2e"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_psdt</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_psdt" title="Link to this definition">#</a><br /></dt>
+<dd><p>PRP or SGL for Data Transfer field, Transports-command specific values. </p>
+<p><em>Values:</em></p>
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_NODATA">
+<span class="target" id="libxnvme__spec__transports_8h_1ae9b48d8063ca7109ffcb2c13e0496d2ea62e98585a9c9613cfd625411b6f74bc6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PSDT_NODATA</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_NODATA" title="Link to this definition">#</a><br /></dt>
+<dd><p>no data transferred </p>
+</dd></dl>
+
+<dl class="c enumerator">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_SGL">
+<span class="target" id="libxnvme__spec__transports_8h_1ae9b48d8063ca7109ffcb2c13e0496d2ea5a8a1cd6b8267e679d186893a233400c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">XNVME_SPEC_TRANSPORTS_PSDT_SGL</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_SGL" title="Link to this definition">#</a><br /></dt>
+<dd><p>data transferred via SGLs </p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct">
+<span id="structs"></span><h2>Structs<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct" title="Link to this heading">#</a></h2>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page">
+<span id="xnvme-spec-discovery-log-page"></span><span id="xnvme_spec_discovery_log_page"></span><h3>xnvme_spec_discovery_log_page<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page">
+<span class="target" id="structxnvme__spec__discovery__log__page"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_discovery_log_page</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.genctr">
+<span class="target" id="structxnvme__spec__discovery__log__page_1a1ca5d61526d188b7ecd8472844f2485d"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">genctr</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.genctr" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generation counter, bytes 0-7. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.numrec">
+<span class="target" id="structxnvme__spec__discovery__log__page_1aa1f30b0be5531f7ef95e213570a1c9bf"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">numrec</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.numrec" title="Link to this definition">#</a><br /></dt>
+<dd><p>Number of records, bytes 8-15. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.recfmt">
+<span class="target" id="structxnvme__spec__discovery__log__page_1abfd82b66885eb29add4c55c0938e176d"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recfmt</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.recfmt" title="Link to this definition">#</a><br /></dt>
+<dd><p>Record format, bytes 16-17. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.dlpf">
+<span class="target" id="structxnvme__spec__discovery__log__page_1a389f105a7f8094a0c40ee3debeafac74"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">dlpf</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.dlpf" title="Link to this definition">#</a><br /></dt>
+<dd><p>Discovery Log Page Flags, byte 18, see XNVME_SPEC_DISCOVERY_LOG_PAGE_DLPF_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.rsvd">
+<span class="target" id="structxnvme__spec__discovery__log__page_1a62976bd9bc7a6a93410c84b0b504c4ac"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reserved, byte 19. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.tdlpl">
+<span class="target" id="structxnvme__spec__discovery__log__page_1af5506908dfa82fa898e7cd894b681b1a"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tdlpl</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.tdlpl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Total Discovery Log Page Length, bytes 20-23. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.rsvd2">
+<span class="target" id="structxnvme__spec__discovery__log__page_1af12f81def3026b463535558b712c9825"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">1000</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd><p>Reserved, bytes 24-1023. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page.first">
+<span class="target" id="structxnvme__spec__discovery__log__page_1a6aa9a3fcce229cc02d717152d06b83ef"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">first</span></span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page.first" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pointer to the first discovery log page entry. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page-entry">
+<span id="xnvme-spec-discovery-log-page-entry"></span><span id="xnvme_spec_discovery_log_page_entry"></span><h3>xnvme_spec_discovery_log_page_entry<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page-entry" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_discovery_log_page_entry</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.trtype">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a983e0862567c402545c4cbb4aacba81b"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">trtype</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.trtype" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transport type. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.adrfam">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a515b001880b40382fe4e8ff6cd437bc4"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">adrfam</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.adrfam" title="Link to this definition">#</a><br /></dt>
+<dd><p>Address family. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.subtype">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a93365307cd1492d5718fd5da3c045c30"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subtype</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.subtype" title="Link to this definition">#</a><br /></dt>
+<dd><p>Subsystem type. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.treq">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a7bf2ef9c690676f2c6ccbb592b91428d"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">treq</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.treq" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transport requirements, see XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.portid">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a7455cf6e719958f8262d13f2d4b13743"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">portid</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.portid" title="Link to this definition">#</a><br /></dt>
+<dd><p>Port ID. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.cntlid">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a19d3871bb819c3de759d04e0ed4d7de4"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cntlid</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.cntlid" title="Link to this definition">#</a><br /></dt>
+<dd><p>Controller ID. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.asqsz">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a8474434833942d33487522e6455fdb2b"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">asqsz</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.asqsz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Admin SQ Size. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.eflags">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a75527733032a96cc4e161c912dfd33cd"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">eflags</span></span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.eflags" title="Link to this definition">#</a><br /></dt>
+<dd><p>Entry flags, see XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_EFLAGS_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.rsvd">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a94e26b383c3984e3ddc5370954be8e3b"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">20</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd><p>reserved, bytes 12-31 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.trsvcid">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a23e863ed437b6c08cbba77f01c0a0cec"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">trsvcid</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">32</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.trsvcid" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transport Service ID. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.rsvd2">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a2a8b54a23f2f8639556bfb3ff4f18956"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">192</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd><p>reserved, bytes 64-255 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.subnqn">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a3b1ffa57adefcd78e54c28b9f9e9b418"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subnqn</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.subnqn" title="Link to this definition">#</a><br /></dt>
+<dd><p>Subsystem NQN. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.traddr">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a742b818d53ecb5ac9cef78f0b223703a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">traddr</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.traddr" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transport Address. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.tsas">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1a05c74993e86dbe5d2a094a0c92fca4f0"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tsas</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.tsas" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transport Specific Address Subtype. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_discovery_log_page_entry.next">
+<span class="target" id="structxnvme__spec__discovery__log__page__entry_1afaecc33ae004ab6d2cbfdece6584721f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">next</span></span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_discovery_log_page_entry.next" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pointer to the next discovery log page entry. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-cmd">
+<span id="xnvme-spec-transports-cmd"></span><span id="xnvme_spec_transports_cmd"></span><h3>xnvme_spec_transports_cmd<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-cmd" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_cmd">
+<span class="target" id="structxnvme__spec__transports__cmd"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_cmd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_cmd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transports command accessor for common use of the 64-byte NVMe over Transports command. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structxnvme__spec__transports__cmd_1a461e251ccc2a1e9b54c98e27cf781a14"></span><span class="sig-name descname"><span class="pre">union</span> <span class="pre">xnvme_spec_transports_cmd</span></span></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-common-cmd">
+<span id="xnvme-spec-transports-common-cmd"></span><span id="xnvme_spec_transports_common_cmd"></span><h3>xnvme_spec_transports_common_cmd<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-common-cmd" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd">
+<span class="target" id="structxnvme__spec__transports__common__cmd"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_common_cmd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.opcode">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1adc26ca7c4410ac447a27802958fe8382"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">opcode</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.opcode" title="Link to this definition">#</a><br /></dt>
+<dd><p>Common command dword 0 (CDW0). </p>
+<p>Opcode, bits 0:7 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.flags">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1a8f5fea277c145980c47957785a163f83"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.flags" title="Link to this definition">#</a><br /></dt>
+<dd><p>FUSE and PSDT, see XNVME_SPEC_TRANSPORTS_COMMON_CMD_FLAGS_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.cid">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1abcaf2128b402588b3f20b64fff6c9352"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.cid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.fctype">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1a4f2901eb7849482eb2aeca21f6be8cc6"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fctype</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.fctype" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.rsvd2">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1ae4a9690a3613ef6e0c6757f2b2364b19"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">19</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.sgl1">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1ae787704ea7bc5ca94c5f9cb314ecdc35"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="xnvme_spec.html#c.xnvme_spec_sgl_descriptor" title="xnvme_spec_sgl_descriptor"><span class="n"><span class="pre">xnvme_spec_sgl_descriptor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sgl1</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.sgl1" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_common_cmd.fcts">
+<span class="target" id="structxnvme__spec__transports__common__cmd_1ab1b4d6b5c81191a7d5b1ecc86fd769b4"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fcts</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">24</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_common_cmd.fcts" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-cmd">
+<span id="xnvme-spec-transports-connect-cmd"></span><span id="xnvme_spec_transports_connect_cmd"></span><h3>xnvme_spec_transports_connect_cmd<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-cmd" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd">
+<span class="target" id="structxnvme__spec__transports__connect__cmd"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_connect_cmd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.cdw0">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1ae253543d53fdb85ffd849f98f43bed7b"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdw0</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.cdw0" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.fctype">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1aaabe31e5417e7104eb222b72cd5134b6"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fctype</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.fctype" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.rsvd">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a7daf375a7b4080bd38ccb2de882c7275"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">19</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.sgl1">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1ad7d1f09f6fa12cf06793659ccb88b2a4"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><a class="reference internal" href="xnvme_spec.html#c.xnvme_spec_sgl_descriptor" title="xnvme_spec_sgl_descriptor"><span class="n"><span class="pre">xnvme_spec_sgl_descriptor</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sgl1</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.sgl1" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.recfmt">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a2b7a56b3fcce4e4ba82aec6aece34570"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">recfmt</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.recfmt" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.qid">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a1a3959158767a2a8f0444f8cbc97e84d"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">qid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.qid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.sqsize">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a19ee06d6d2b4a35bbd795bb0785fabbb"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sqsize</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.sqsize" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.cattr">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a4b37b417fbdb33e98daf704c841f28bd"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cattr</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.cattr" title="Link to this definition">#</a><br /></dt>
+<dd><p>Connect attributes, see XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.rsvd2">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1a231d8045d00e553b20d40c4d238de967"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.kato">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1aa785faa76d3f3d5c792f82b148a5f3db"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kato</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.kato" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.nvmsetid">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1af1d71e0e9266dd4cfb29e78823a67a81"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">nvmsetid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.nvmsetid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_cmd.rsvd3">
+<span class="target" id="structxnvme__spec__transports__connect__cmd_1ab0d0c3b2d850d572a8018412d50404cb"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd3</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">10</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_cmd.rsvd3" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-data">
+<span id="xnvme-spec-transports-connect-data"></span><span id="xnvme_spec_transports_connect_data"></span><h3>xnvme_spec_transports_connect_data<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-data" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data">
+<span class="target" id="structxnvme__spec__transports__connect__data"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_connect_data</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transports Connect data record. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.hostid">
+<span class="target" id="structxnvme__spec__transports__connect__data_1a4175b964538198886b8aa534f764cefb"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hostid</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">16</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.hostid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.cntlid">
+<span class="target" id="structxnvme__spec__transports__connect__data_1ad9a63afe3d9530c61a87c006c3a22017"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cntlid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.cntlid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.rsvd">
+<span class="target" id="structxnvme__spec__transports__connect__data_1a7bace50f78b3ec1e254605165a51301b"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">238</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.subnqn">
+<span class="target" id="structxnvme__spec__transports__connect__data_1a90ff2b2b32fa9a22c91b7e9ecfb70c49"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">subnqn</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.subnqn" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.hostnqn">
+<span class="target" id="structxnvme__spec__transports__connect__data_1a81d59ac974d23cc27795959c3c0f1817"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hostnqn</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.hostnqn" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_data.rsvd2">
+<span class="target" id="structxnvme__spec__transports__connect__data_1a0f32fb3bd71ecee4c3dbb325a049cc8d"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">256</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_data.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-resp-cpl">
+<span id="xnvme-spec-transports-connect-resp-cpl"></span><span id="xnvme_spec_transports_connect_resp_cpl"></span><h3>xnvme_spec_transports_connect_resp_cpl<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-resp-cpl" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_connect_resp_cpl</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Transports Connect response CQE. </p>
+<p>The status field has the layout of the status of <code class="docutils literal notranslate"><span class="pre">struct</span> <a class="reference internal" href="xnvme_spec.html#structxnvme__spec__cqe"><span class="std std-ref"><span class="pre">xnvme_spec_cqe</span></span></a></code>. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1ae14c505f49a41a600e867f4f6f8edd92"></span><span class="sig-name descname"><span class="pre">union</span> <span class="pre">xnvme_spec_transports_connect_resp_cpl</span></span></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl.rsvd1">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1ab2a2c9492ffe94141e03206461cef3ea"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd1</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl.rsvd1" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl.sqhd">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1af94d61b4536763eb2f4000fc36b3d413"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sqhd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl.sqhd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl.rsvd2">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1a91df89f315d4b85dee355c677eac69ab"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl.cid">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1a56ff4e6b0f6d7fd82198dd4375171bd8"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl.cid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_connect_resp_cpl.status">
+<span class="target" id="structxnvme__spec__transports__connect__resp__cpl_1a6c7f2230b6c021d8af630bcff45b4e09"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_connect_resp_cpl.status" title="Link to this definition">#</a><br /></dt>
+<dd><p>Status field, see XNVME_SPEC_CQE_STATUS_*. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-generic-cpl">
+<span id="xnvme-spec-transports-generic-cpl"></span><span id="xnvme_spec_transports_generic_cpl"></span><h3>xnvme_spec_transports_generic_cpl<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-generic-cpl" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_generic_cpl">
+<span class="target" id="structxnvme__spec__transports__generic__cpl"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_generic_cpl</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_generic_cpl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Union of the Transports response CQE variants, overlaid on <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">xnvme_spec_cpl</span></code>. </p>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-cmd">
+<span id="xnvme-spec-transports-property-get-cmd"></span><span id="xnvme_spec_transports_property_get_cmd"></span><h3>xnvme_spec_transports_property_get_cmd<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-cmd" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_property_get_cmd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.opcode">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1a9faa38a1e6d12e2d916099c5c8ffe5b8"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">opcode</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.opcode" title="Link to this definition">#</a><br /></dt>
+<dd><p>Common command dword 0 (CDW0). </p>
+<p>Opcode, bits 0:7 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.flags">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1a4080c4d1295439e581b396b2396d4e8a"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.flags" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.cid">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1a97f9e092f342403cee67e188d649fdcd"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.cid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.fctype">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1af404785257173346374c35431ede7567"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fctype</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.fctype" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.rsvd">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1acaf7e62bb2c392a1e8f9d60b02e10eb6"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">35</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.attrib">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1aef8e19e7b3e7bf0e965b511030394eaa"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">attrib</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.attrib" title="Link to this definition">#</a><br /></dt>
+<dd><p>Attributes, see XNVME_SPEC_TRANSPORTS_PROPERTY_GET_CMD_ATTRIB_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.rsvd2">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1aecb78ebdaa9697226e7b9b19ad2f8dc1"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.ofst">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1a5a367feeb2bbdf4a805b5119bc334273"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ofst</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.ofst" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_cmd.rsvd5">
+<span class="target" id="structxnvme__spec__transports__property__get__cmd_1ada606bbd55b10c8c2155297bfd726a25"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd5</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_cmd.rsvd5" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-resp-cpl">
+<span id="xnvme-spec-transports-property-get-resp-cpl"></span><span id="xnvme_spec_transports_property_get_resp_cpl"></span><h3>xnvme_spec_transports_property_get_resp_cpl<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-resp-cpl" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_resp_cpl">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_property_get_resp_cpl</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_resp_cpl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Property Get response CQE. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl_1ab0589268e3367b08f3cbe77ee7bb384a"></span><span class="sig-name descname"><span class="pre">union</span> <span class="pre">xnvme_spec_transports_property_get_resp_cpl</span></span></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_resp_cpl.sqhd">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl_1a459203cfb5912640a946c9062988b21c"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sqhd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_resp_cpl.sqhd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_resp_cpl.rsvd1">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl_1afcc286d1c8a2637d064ba05a9fb9bd2f"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd1</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_resp_cpl.rsvd1" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_resp_cpl.cid">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl_1a3aaaf213a376e8c57eb79570157b7df2"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_resp_cpl.cid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_get_resp_cpl.status">
+<span class="target" id="structxnvme__spec__transports__property__get__resp__cpl_1aa6189b623bbe806463ee3cf7ba07af0b"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_get_resp_cpl.status" title="Link to this definition">#</a><br /></dt>
+<dd><p>Status field, see XNVME_SPEC_CQE_STATUS_*. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-cmd">
+<span id="xnvme-spec-transports-property-set-cmd"></span><span id="xnvme_spec_transports_property_set_cmd"></span><h3>xnvme_spec_transports_property_set_cmd<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-cmd" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_property_set_cmd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.opcode">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1abef3f81200945b2c6ed7e76653739a02"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">opcode</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.opcode" title="Link to this definition">#</a><br /></dt>
+<dd><p>Common command dword 0 (CDW0). </p>
+<p>Opcode, bits 0:7 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.flags">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a363fb5aafae39a11107f7ff8b4222bb9"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.flags" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.cid">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a5ca4dac06efc68dd334fb03604a2d4c3"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.cid" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.fctype">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1ac9f09f83ea97a8e58a1e89bb7b408215"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fctype</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.fctype" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.rsvd">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a088da4bc5048647f85fac2d1cb83eecd"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">35</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.attrib">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a46478196b5622820cc4b434f66f56b5b"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">attrib</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.attrib" title="Link to this definition">#</a><br /></dt>
+<dd><p>Attributes, see XNVME_SPEC_TRANSPORTS_PROPERTY_SET_CMD_ATTRIB_*. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.rsvd2">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a37b27fa7cd333790ccd2f2cfb7102390"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd2</span></span></span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.rsvd2" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.ofst">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1ace3f34eed6e932a2294843fff88fadb4"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ofst</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.ofst" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a9672839d6049f3a22caeb842b2ef80d5"></span><span class="sig-name descname"><span class="pre">union</span> <span class="pre">xnvme_spec_transports_property_set_cmd</span></span></dt>
+<dd></dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_cmd.rsvd5">
+<span class="target" id="structxnvme__spec__transports__property__set__cmd_1a76c9e1f1a3a2edbd48b35f73841d21fa"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd5</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_cmd.rsvd5" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-resp-cpl">
+<span id="xnvme-spec-transports-property-set-resp-cpl"></span><span id="xnvme_spec_transports_property_set_resp_cpl"></span><h3>xnvme_spec_transports_property_set_resp_cpl<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-resp-cpl" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_property_set_resp_cpl">
+<span class="target" id="structxnvme__spec__transports__property__set__resp__cpl"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_property_set_resp_cpl</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_property_set_resp_cpl" title="Link to this definition">#</a><br /></dt>
+<dd><p>Property Set response CQE. </p>
+</dd></dl>
+
+</section>
+<section id="sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-resp-cqe">
+<span id="xnvme-spec-transports-resp-cqe"></span><span id="xnvme_spec_transports_resp_cqe"></span><h3>xnvme_spec_transports_resp_cqe<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-resp-cqe" title="Link to this heading">#</a></h3>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe">
+<span class="target" id="structxnvme__spec__transports__resp__cqe"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xnvme_spec_transports_resp_cqe</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe" title="Link to this definition">#</a><br /></dt>
+<dd><p>Generic Transports response CQE. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe.frts">
+<span class="target" id="structxnvme__spec__transports__resp__cqe_1a5c8ddd96202cde1b513c46c2fc506331"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">frts</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe.frts" title="Link to this definition">#</a><br /></dt>
+<dd><p>transports response type specific, bytes 7:0 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe.sqhd">
+<span class="target" id="structxnvme__spec__transports__resp__cqe_1a09a679dd3e1f53d61370f748050e3d87"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sqhd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe.sqhd" title="Link to this definition">#</a><br /></dt>
+<dd><p>Submission Queue Head, bytes 9:8. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe.rsvd">
+<span class="target" id="structxnvme__spec__transports__resp__cqe_1a87b46feff8f2fd4665c022f3f49a9422"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">rsvd</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe.rsvd" title="Link to this definition">#</a><br /></dt>
+<dd><p>reserved, bytes 11:10 </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe.cid">
+<span class="target" id="structxnvme__spec__transports__resp__cqe_1a8ab2c192d823199e5f408edfa096938d"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cid</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe.cid" title="Link to this definition">#</a><br /></dt>
+<dd><p>Command Identifier, bytes 13:12. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c" id="c.xnvme_spec_transports_resp_cqe.status">
+<span class="target" id="structxnvme__spec__transports__resp__cqe_1a302eb8f106485abd54f38b10c45108c2"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">status</span></span></span><a class="headerlink" href="#c.xnvme_spec_transports_resp_cqe.status" title="Link to this definition">#</a><br /></dt>
+<dd><p>Status field, bytes 15:14, see XNVME_SPEC_CQE_STATUS_*. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+<section id="sec-api-c-xnvme-spec-transports-header">
+<span id="header"></span><h2>Header<a class="headerlink" href="#sec-api-c-xnvme-spec-transports-header" title="Link to this heading">#</a></h2>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/**</span>
+<span class="cm"> * libxnvme_spec_transports - NVMe over Transports wire-format structs, enums and values</span>
+<span class="cm"> *</span>
+<span class="cm"> * This header collects everything specific to NVMe over Transports: the Transports</span>
+<span class="cm"> * command opcode and command-type enums, the Connect, Property Get, and Property Set</span>
+<span class="cm"> * commands, the Transports response CQE variants, the Connect data record, and the</span>
+<span class="cm"> * controller property offsets. Definitions in this header are named</span>
+<span class="cm"> * ``xnvme_spec_transports_*`` / ``XNVME_SPEC_TRANSPORTS_*``.</span>
+<span class="cm"> *</span>
+<span class="cm"> * ``struct xnvme_spec_transports_cmd`` is a 64-byte union of the Transports commands, reached by</span>
+<span class="cm"> * casting the command in the context:</span>
+<span class="cm"> *</span>
+<span class="cm"> * ```c</span>
+<span class="cm"> * struct xnvme_spec_transports_cmd *fcmd = (struct xnvme_spec_transports_cmd *)&amp;ctx-&gt;cmd;</span>
+<span class="cm"> * ```</span>
+<span class="cm"> *</span>
+<span class="cm"> * SPDX-FileCopyrightText: Samsung Electronics Co., Ltd</span>
+<span class="cm"> *</span>
+<span class="cm"> * SPDX-License-Identifier: BSD-3-Clause</span>
+<span class="cm"> *</span>
+<span class="cm"> * @file libxnvme_spec_transports.h</span>
+<span class="cm"> */</span>
+
+<span class="cp">#ifndef __LIBXNVME_SPEC_TRANSPORTS_H</span>
+<span class="cp">#define __LIBXNVME_SPEC_TRANSPORTS_H</span>
+
+<span class="cp">#define XNVME_DISCOVERY_NQN "nqn.2014-08.org.nvmexpress.discovery"</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * @enum xnvme_spec_transports_opcode</span>
+<span class="cm"> */</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_transports_opcode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_OPC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7f</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; XNVME_SPEC_TRANSPORTS_OPC</span>
+<span class="p">};</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * @enum xnvme_spec_transports_command_type</span>
+<span class="cm"> */</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_transports_command_type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x5</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x6</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0x8</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mh">0xc0</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="mh">0xff</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * PRP or SGL for Data Transfer field, Transports-command specific values</span>
+<span class="cm"> *</span>
+<span class="cm"> * @enum xnvme_spec_transports_psdt</span>
+<span class="cm"> */</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_transports_psdt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PSDT_NODATA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mb">0b00</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; no data transferred</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PSDT_SGL</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mb">0b10</span><span class="p">,</span><span class="w"> </span><span class="c1">///&lt; data transferred via SGLs</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_common_cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="cm">/** Common command dword 0 (CDW0) */</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">opcode</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Opcode, bits 0:7</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; FUSE and PSDT, see XNVME_SPEC_TRANSPORTS_COMMON_CMD_FLAGS_*</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fctype</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">19</span><span class="p">];</span>
+<span class="w">	</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_sgl_descriptor</span><span class="w"> </span><span class="n">sgl1</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fcts</span><span class="p">[</span><span class="mi">24</span><span class="p">];</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_common_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/** Fused Operation; bits 1:0 of 'flags' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_COMMON_CMD_FLAGS_FUSE 0x3</span>
+<span class="cm">/** PRP or SGL for Data Transfer; bits 7:6 of 'flags' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_COMMON_CMD_FLAGS_PSDT 0xc0</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cdw0</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fctype</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">[</span><span class="mi">19</span><span class="p">];</span>
+<span class="w">	</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_sgl_descriptor</span><span class="w"> </span><span class="n">sgl1</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">recfmt</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">qid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sqsize</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">cattr</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Connect attributes, see XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_*</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">kato</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">nvmsetid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd3</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/** Connecting Entity; bit 4 of 'cattr' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_CONNENT 0x10</span>
+<span class="cm">/** Individual I/O Queue Deletion Supported; bit 3 of 'cattr' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_INDIVIOQDELS 0x8</span>
+<span class="cm">/** Disable SQ Flow Control; bit 2 of 'cattr' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_DISSQFC 0x4</span>
+<span class="cm">/** Priority Class; bits 1:0 of 'cattr' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_CMD_CATTR_PRIOCLASS 0x3</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="cm">/** Common command dword 0 (CDW0) */</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">opcode</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Opcode, bits 0:7</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fctype</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">[</span><span class="mi">35</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">attrib</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Attributes, see XNVME_SPEC_TRANSPORTS_PROPERTY_GET_CMD_ATTRIB_*</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ofst</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">rsvd5</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/** Property Size; bits 2:0 of 'attrib' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_PROPERTY_GET_CMD_ATTRIB_PRS 0x7</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="cm">/** Common command dword 0 (CDW0) */</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">opcode</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Opcode, bits 0:7</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">flags</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">fctype</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">[</span><span class="mi">35</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">attrib</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Attributes, see XNVME_SPEC_TRANSPORTS_PROPERTY_SET_CMD_ATTRIB_*</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ofst</span><span class="p">;</span>
+<span class="w">	</span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ddw</span><span class="p">;</span>
+<span class="w">			</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rsvd3</span><span class="p">;</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">	</span><span class="p">};</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">rsvd5</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/** Property Size; bits 2:0 of 'attrib' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_PROPERTY_SET_CMD_ATTRIB_PUS 0x7</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Transports command accessor for common use of the 64-byte NVMe over Transports command</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_cmd</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_cmd_common</span><span class="w"> </span><span class="n">common</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_common_cmd</span><span class="w"> </span><span class="n">fcommon</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_cmd</span><span class="w"> </span><span class="n">connect</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_cmd</span><span class="w"> </span><span class="n">property_get</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_cmd</span><span class="w"> </span><span class="n">property_set</span><span class="p">;</span>
+<span class="w">	</span><span class="p">};</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Transports Connect response CQE</span>
+<span class="cm"> *</span>
+<span class="cm"> * The status field has the layout of the status of ``struct xnvme_spec_cqe``.</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_connect_resp_cpl</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_resp_cpl</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">scs</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cntlid</span><span class="p">;</span>
+<span class="w">			</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">authreq</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Authentication requirements, see</span>
+<span class="w">					  </span><span class="c1">///&lt; XNVME_SPEC_TRANSPORTS_CONNECT_RESP_CPL_AUTHREQ_*</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="n">success</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">ipo</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; Invalid Parameter Offset</span>
+<span class="w">			</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">iattr</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Invalid attributes, see</span>
+<span class="w">				       </span><span class="c1">///&lt; XNVME_SPEC_TRANSPORTS_CONNECT_RESP_CPL_IATTR_*</span>
+<span class="w">			</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd5</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="n">connect_invalid</span><span class="p">;</span>
+<span class="w">	</span><span class="p">};</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rsvd1</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sqhd</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Status field, see XNVME_SPEC_CQE_STATUS_*</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_resp_cpl</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/** Authentication Transaction Required; bit 1 of 'authreq' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_RESP_CPL_AUTHREQ_ATR 0x2</span>
+<span class="cm">/** Authentication and Secure Channel Required; bit 2 of 'authreq' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_RESP_CPL_AUTHREQ_ASCR 0x4</span>
+<span class="cm">/** Invalid Parameter Start; bit 0 of 'iattr' */</span>
+<span class="cp">#define XNVME_SPEC_TRANSPORTS_CONNECT_RESP_CPL_IATTR_IPS 0x1</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Generic Transports response CQE</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_resp_cqe</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_resp_cqe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">frts</span><span class="p">;</span><span class="w">   </span><span class="c1">///&lt; transports response type specific, bytes 7:0</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sqhd</span><span class="p">;</span><span class="w">   </span><span class="c1">///&lt; Submission Queue Head, bytes 9:8</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">;</span><span class="w">   </span><span class="c1">///&lt; reserved, bytes 11:10</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span><span class="w">    </span><span class="c1">///&lt; Command Identifier, bytes 13:12</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Status field, bytes 15:14, see XNVME_SPEC_CQE_STATUS_*</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_resp_cqe</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Property Get response CQE</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_property_get_resp_cpl</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_resp_cpl</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ddw</span><span class="p">;</span>
+<span class="w">			</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">;</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">		</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">	</span><span class="p">};</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sqhd</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">rsvd1</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Status field, see XNVME_SPEC_CQE_STATUS_*</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_resp_cpl</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">		    </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Property Set response CQE</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_property_set_resp_cpl</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_resp_cpl</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">rsvd1</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">sqhd</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Status field, see XNVME_SPEC_CQE_STATUS_*</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_resp_cpl</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">		    </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Union of the Transports response CQE variants, overlaid on ``struct xnvme_spec_cpl``</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_generic_cpl</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_generic_cpl</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_resp_cqe</span><span class="w"> </span><span class="n">transports_resp</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_get_resp_cpl</span><span class="w"> </span><span class="n">prop_get</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_property_set_resp_cpl</span><span class="w"> </span><span class="n">prop_set</span><span class="p">;</span>
+<span class="w">		</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_resp_cpl</span><span class="w"> </span><span class="n">connect</span><span class="p">;</span>
+<span class="w">	</span><span class="p">};</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_generic_cpl</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">)</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Transports Connect data record</span>
+<span class="cm"> *</span>
+<span class="cm"> * @struct xnvme_spec_transports_connect_data</span>
+<span class="cm"> */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_transports_connect_data</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">hostid</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cntlid</span><span class="p">;</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">[</span><span class="mi">238</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">subnqn</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">hostnqn</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
+<span class="p">};</span>
+
+<span class="cm">/**</span>
+<span class="cm"> * Controller property offsets, reached over Transports Property Get / Property Set</span>
+<span class="cm"> *</span>
+<span class="cm"> * @enum xnvme_spec_transports_property</span>
+<span class="cm"> */</span>
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_transports_property</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_CAP</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_VS</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0008</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_CC</span><span class="w">                </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0014</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_CSTS</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x001C</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_NSSR</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0020</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_NSSD</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0064</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_CRTO</span><span class="w">              </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0068</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1000</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1300</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_transport_type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORT_RDMA</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORT_FC</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORT_TCP</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_TRANSPORT_INTRAHOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">254</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_address_family</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_AF_IPV4</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_AF_IPV6</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_AF_IB</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_AF_FC</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_AF_INTRA_HOST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">254</span>
+<span class="p">};</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="n">xnvme_spec_subtype</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_SUBTYPE_REFERRAL</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_SUBTYPE_NVM</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">	</span><span class="n">XNVME_SPEC_SUBTYPE_DISCOVERY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_discovery_log_page_entry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">trtype</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; Transport type</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">adrfam</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; Address family</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">subtype</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Subsystem type</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">treq</span><span class="p">;</span><span class="w"> </span><span class="c1">///&lt; Transport requirements, see XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_*</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">portid</span><span class="p">;</span><span class="w">    </span><span class="c1">///&lt; Port ID</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">cntlid</span><span class="p">;</span><span class="w">    </span><span class="c1">///&lt; Controller ID</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">asqsz</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; Admin SQ Size</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">eflags</span><span class="p">;</span><span class="w">    </span><span class="c1">///&lt; Entry flags, see XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_EFLAGS_*</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">[</span><span class="mi">20</span><span class="p">];</span><span class="w">   </span><span class="c1">///&lt; reserved, bytes 12-31</span>
+<span class="w">	</span><span class="kt">char</span><span class="w"> </span><span class="n">trsvcid</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span><span class="w">   </span><span class="c1">///&lt; Transport Service ID</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">192</span><span class="p">];</span><span class="w"> </span><span class="c1">///&lt; reserved, bytes 64-255</span>
+<span class="w">	</span><span class="kt">char</span><span class="w"> </span><span class="n">subnqn</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w">   </span><span class="c1">///&lt; Subsystem NQN</span>
+<span class="w">	</span><span class="kt">char</span><span class="w"> </span><span class="n">traddr</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w">   </span><span class="c1">///&lt; Transport Address</span>
+<span class="w">	</span><span class="kt">char</span><span class="w"> </span><span class="n">tsas</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w">     </span><span class="c1">///&lt; Transport Specific Address Subtype</span>
+<span class="w">	</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">[];</span><span class="w">       </span><span class="c1">///&lt; Pointer to the next discovery log page entry</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_discovery_log_page_entry</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">);</span>
+
+<span class="cm">/** Transport Secure Channel; bits 1:0 of 'treq' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_TSC 0x3</span>
+<span class="cm">/** SQ Flow Control Disable; bit 2 of 'treq' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_SQFCD 0x4</span>
+<span class="cm">/** Zero Host ID Support; bit 3 of 'treq' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_ZHIDS 0x8</span>
+<span class="cm">/** Transport Authentication Support Capable; bits 5:4 of 'treq' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_TREQ_TASC 0x30</span>
+<span class="cm">/** Duplicate Returned Information; bit 0 of 'eflags' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_EFLAGS_DUPRETINFO 0x1</span>
+<span class="cm">/** Explicit Persistent Connection Support for Discovery; bit 1 of 'eflags' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_EFLAGS_EPCSD 0x2</span>
+<span class="cm">/** No CDC Connectivity; bit 2 of 'eflags' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_ENTRY_EFLAGS_NCC 0x4</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_discovery_log_page</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">genctr</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; Generation counter, bytes 0-7</span>
+<span class="w">	</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">numrec</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; Number of records, bytes 8-15</span>
+<span class="w">	</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">recfmt</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; Record format, bytes 16-17</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dlpf</span><span class="p">;</span><span class="w">        </span><span class="c1">///&lt; Discovery Log Page Flags, byte 18, see</span>
+<span class="w">			     </span><span class="c1">///&lt; XNVME_SPEC_DISCOVERY_LOG_PAGE_DLPF_*</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd</span><span class="p">;</span><span class="w">        </span><span class="c1">///&lt; Reserved, byte 19</span>
+<span class="w">	</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">tdlpl</span><span class="p">;</span><span class="w">      </span><span class="c1">///&lt; Total Discovery Log Page Length, bytes 20-23</span>
+<span class="w">	</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rsvd2</span><span class="p">[</span><span class="mi">1000</span><span class="p">];</span><span class="w"> </span><span class="c1">///&lt; Reserved, bytes 24-1023</span>
+<span class="w">	</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">first</span><span class="p">[];</span><span class="w">       </span><span class="c1">///&lt; Pointer to the first discovery log page entry</span>
+<span class="p">};</span>
+<span class="n">XNVME_STATIC_ASSERT</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">xnvme_spec_discovery_log_page</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="s">"Incorrect size"</span><span class="p">);</span>
+
+<span class="cm">/** Extended; bit 0 of 'dlpf' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_DLPF_EXTEND 0x1</span>
+<span class="cm">/** Port Local; bit 1 of 'dlpf' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_DLPF_PORTLCL 0x2</span>
+<span class="cm">/** All Subsystems; bit 2 of 'dlpf' */</span>
+<span class="cp">#define XNVME_SPEC_DISCOVERY_LOG_PAGE_DLPF_ALLSUB 0x4</span>
+
+<span class="cp">#endif </span><span class="cm">/* __LIBXNVME_SPEC_TRANSPORTS_H */</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum">Enums</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-address-family">xnvme_spec_address_family</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_address_family</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV4"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_AF_IPV4</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IPV6"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_AF_IPV6</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_IB"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_AF_IB</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_FC"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_AF_FC</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_address_family.XNVME_SPEC_AF_INTRA_HOST"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_AF_INTRA_HOST</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-subtype">xnvme_spec_subtype</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_subtype"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_subtype</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_REFERRAL"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_SUBTYPE_REFERRAL</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_NVM"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_SUBTYPE_NVM</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_subtype.XNVME_SPEC_SUBTYPE_DISCOVERY"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_SUBTYPE_DISCOVERY</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transport-type">xnvme_spec_transport_type</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transport_type"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transport_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_RDMA"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORT_RDMA</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_FC"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORT_FC</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_TCP"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORT_TCP</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transport_type.XNVME_SPEC_TRANSPORT_INTRAHOST"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORT_INTRAHOST</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-command-type">xnvme_spec_transports_command_type</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_command_type</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_SET</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_CONNECT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_PROPERTY_GET</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_SEND</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_AUTHENTICATION_RECEIVE</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_DISCONNECT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_START</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_command_type.XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_COMMAND_VENDOR_END</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-opcode">xnvme_spec_transports_opcode</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_opcode"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_opcode</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_opcode.XNVME_SPEC_TRANSPORTS_OPC"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_OPC</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-property">xnvme_spec_transports_property</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_property</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CAP"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CAP</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_VS"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_VS</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CC"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CC</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CSTS"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CSTS</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSR"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_NSSR</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_NSSD"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_NSSD</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_CRTO"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_CRTO</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORT</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property.XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PROP_TRANSPORTS_VENDOR</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-enum-xnvme-spec-transports-psdt">xnvme_spec_transports_psdt</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_psdt"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_psdt</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_NODATA"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PSDT_NODATA</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_psdt.XNVME_SPEC_TRANSPORTS_PSDT_SGL"><code class="docutils literal notranslate"><span class="pre">XNVME_SPEC_TRANSPORTS_PSDT_SGL</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct">Structs</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page">xnvme_spec_discovery_log_page</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_discovery_log_page</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.genctr"><code class="docutils literal notranslate"><span class="pre">genctr</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.numrec"><code class="docutils literal notranslate"><span class="pre">numrec</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.recfmt"><code class="docutils literal notranslate"><span class="pre">recfmt</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.dlpf"><code class="docutils literal notranslate"><span class="pre">dlpf</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.tdlpl"><code class="docutils literal notranslate"><span class="pre">tdlpl</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page.first"><code class="docutils literal notranslate"><span class="pre">first</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-discovery-log-page-entry">xnvme_spec_discovery_log_page_entry</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_discovery_log_page_entry</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.trtype"><code class="docutils literal notranslate"><span class="pre">trtype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.adrfam"><code class="docutils literal notranslate"><span class="pre">adrfam</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.subtype"><code class="docutils literal notranslate"><span class="pre">subtype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.treq"><code class="docutils literal notranslate"><span class="pre">treq</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.portid"><code class="docutils literal notranslate"><span class="pre">portid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.cntlid"><code class="docutils literal notranslate"><span class="pre">cntlid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.asqsz"><code class="docutils literal notranslate"><span class="pre">asqsz</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.eflags"><code class="docutils literal notranslate"><span class="pre">eflags</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.trsvcid"><code class="docutils literal notranslate"><span class="pre">trsvcid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.subnqn"><code class="docutils literal notranslate"><span class="pre">subnqn</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.traddr"><code class="docutils literal notranslate"><span class="pre">traddr</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.tsas"><code class="docutils literal notranslate"><span class="pre">tsas</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_discovery_log_page_entry.next"><code class="docutils literal notranslate"><span class="pre">next</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-cmd">xnvme_spec_transports_cmd</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_cmd"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_cmd</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-common-cmd">xnvme_spec_transports_common_cmd</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_common_cmd</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.opcode"><code class="docutils literal notranslate"><span class="pre">opcode</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.flags"><code class="docutils literal notranslate"><span class="pre">flags</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.fctype"><code class="docutils literal notranslate"><span class="pre">fctype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.sgl1"><code class="docutils literal notranslate"><span class="pre">sgl1</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_common_cmd.fcts"><code class="docutils literal notranslate"><span class="pre">fcts</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-cmd">xnvme_spec_transports_connect_cmd</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_connect_cmd</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.cdw0"><code class="docutils literal notranslate"><span class="pre">cdw0</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.fctype"><code class="docutils literal notranslate"><span class="pre">fctype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.sgl1"><code class="docutils literal notranslate"><span class="pre">sgl1</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.recfmt"><code class="docutils literal notranslate"><span class="pre">recfmt</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.qid"><code class="docutils literal notranslate"><span class="pre">qid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.sqsize"><code class="docutils literal notranslate"><span class="pre">sqsize</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.cattr"><code class="docutils literal notranslate"><span class="pre">cattr</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.kato"><code class="docutils literal notranslate"><span class="pre">kato</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.nvmsetid"><code class="docutils literal notranslate"><span class="pre">nvmsetid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_cmd.rsvd3"><code class="docutils literal notranslate"><span class="pre">rsvd3</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-data">xnvme_spec_transports_connect_data</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_connect_data</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.hostid"><code class="docutils literal notranslate"><span class="pre">hostid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.cntlid"><code class="docutils literal notranslate"><span class="pre">cntlid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.subnqn"><code class="docutils literal notranslate"><span class="pre">subnqn</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.hostnqn"><code class="docutils literal notranslate"><span class="pre">hostnqn</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_data.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-connect-resp-cpl">xnvme_spec_transports_connect_resp_cpl</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_connect_resp_cpl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl.rsvd1"><code class="docutils literal notranslate"><span class="pre">rsvd1</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl.sqhd"><code class="docutils literal notranslate"><span class="pre">sqhd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_connect_resp_cpl.status"><code class="docutils literal notranslate"><span class="pre">status</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-generic-cpl">xnvme_spec_transports_generic_cpl</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_generic_cpl"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_generic_cpl</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-cmd">xnvme_spec_transports_property_get_cmd</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_property_get_cmd</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.opcode"><code class="docutils literal notranslate"><span class="pre">opcode</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.flags"><code class="docutils literal notranslate"><span class="pre">flags</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.fctype"><code class="docutils literal notranslate"><span class="pre">fctype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.attrib"><code class="docutils literal notranslate"><span class="pre">attrib</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.ofst"><code class="docutils literal notranslate"><span class="pre">ofst</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_cmd.rsvd5"><code class="docutils literal notranslate"><span class="pre">rsvd5</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-get-resp-cpl">xnvme_spec_transports_property_get_resp_cpl</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_resp_cpl"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_property_get_resp_cpl</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_resp_cpl.sqhd"><code class="docutils literal notranslate"><span class="pre">sqhd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_resp_cpl.rsvd1"><code class="docutils literal notranslate"><span class="pre">rsvd1</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_resp_cpl.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_get_resp_cpl.status"><code class="docutils literal notranslate"><span class="pre">status</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-cmd">xnvme_spec_transports_property_set_cmd</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_property_set_cmd</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.opcode"><code class="docutils literal notranslate"><span class="pre">opcode</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.flags"><code class="docutils literal notranslate"><span class="pre">flags</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.fctype"><code class="docutils literal notranslate"><span class="pre">fctype</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.attrib"><code class="docutils literal notranslate"><span class="pre">attrib</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.rsvd2"><code class="docutils literal notranslate"><span class="pre">rsvd2</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.ofst"><code class="docutils literal notranslate"><span class="pre">ofst</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_cmd.rsvd5"><code class="docutils literal notranslate"><span class="pre">rsvd5</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-property-set-resp-cpl">xnvme_spec_transports_property_set_resp_cpl</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_property_set_resp_cpl"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_property_set_resp_cpl</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-struct-xnvme-spec-transports-resp-cqe">xnvme_spec_transports_resp_cqe</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe"><code class="docutils literal notranslate"><span class="pre">xnvme_spec_transports_resp_cqe</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe.frts"><code class="docutils literal notranslate"><span class="pre">frts</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe.sqhd"><code class="docutils literal notranslate"><span class="pre">sqhd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe.rsvd"><code class="docutils literal notranslate"><span class="pre">rsvd</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe.cid"><code class="docutils literal notranslate"><span class="pre">cid</span></code></a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#c.xnvme_spec_transports_resp_cqe.status"><code class="docutils literal notranslate"><span class="pre">status</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sec-api-c-xnvme-spec-transports-header">Header</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, xNVMe.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
