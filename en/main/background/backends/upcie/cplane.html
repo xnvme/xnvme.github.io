@@ -718,20 +718,30 @@ one place where a policy could be applied and of a record that needs no lock.</p
 </section>
 <section id="gpu-clients">
 <h3>GPU clients<a class="headerlink" href="#gpu-clients" title="Link to this heading">#</a></h3>
-<p>A GPU client registers its own device memory and the server describes it to
-the controller, so I/O a client submits from the host reaches VRAM under
-either attachment mode. Behind an IOMMU that description cannot come from
-mapping the dma-buf, since <code class="docutils literal notranslate"><span class="pre">IOMMU_IOAS_MAP_FILE</span></code> does not accept one exported
-by CUDA or HIP; it is installed from the physical addresses behind it instead,
-by the server here and by a process that opened the controller for itself.
-A region registered again, for another controller, is handed the description
-it already has, so the addresses a client resolves through do not change.
-The heap is registered this way when the client opens the controller, and a
-buffer the client allocated itself the same way when it hands it to
+<p>A GPU client registers its own device memory and the server describes it to the
+controller, so I/O a client submits from the host reaches the client’s buffer
+under either attachment mode. On <code class="docutils literal notranslate"><span class="pre">uio_pci_generic</span></code> the server imports the
+dma-buf on behalf of the controller, so that the exporter keeps the memory in
+the GPU where the controller can reach the GPU over PCI. <code class="docutils literal notranslate"><span class="pre">amdgpu</span></code> does that
+from Linux 6.15, and moves every pinned buffer before it. The controller needs
+a DMA mask above 32 bits for this, and <code class="docutils literal notranslate"><span class="pre">uio_pci_generic</span></code> sets none: The mask is
+wide once the <code class="docutils literal notranslate"><span class="pre">nvme</span></code> driver has bound the controller since boot. With vfio,
+with a mask of 32 bits, and where the kernel refuses the controller, the server
+imports on behalf of uPCIe’s misc device, and <code class="docutils literal notranslate"><span class="pre">amdgpu</span></code> then moves the buffer to
+system memory. Behind an IOMMU that description cannot come from mapping the
+dma-buf, since <code class="docutils literal notranslate"><span class="pre">IOMMU_IOAS_MAP_FILE</span></code> does not accept one exported by CUDA or
+HIP; it is installed from the physical addresses behind it instead, by the
+server here and by a process that opened the controller for itself. A region
+registered again, for another controller, is handed the description it already
+has, so the addresses a client resolves through do not change. The heap is
+registered this way when the client opens the controller, and a buffer the
+client allocated itself the same way when it hands it to
 <code class="docutils literal notranslate"><span class="pre">xnvme_buf_register()</span></code>: one registration per buffer and controller, given back
-on <code class="docutils literal notranslate"><span class="pre">xnvme_buf_unregister()</span></code> or with the connection. HIP exports nothing smaller
-than the buffer object a buffer lies in, so there it is one registration per
-object and controller, counted for the buffers in it.</p>
+on <code class="docutils literal notranslate"><span class="pre">xnvme_buf_unregister()</span></code> or with the connection. The heap of a HIP client
+moves to system memory all the same, since the client imports it on behalf of
+the misc device before the server does. HIP exports nothing smaller than the
+buffer object a buffer lies in, so there it is one registration per object and
+controller, counted for the buffers in it.</p>
 <p>A host-driven GPU client can also ask for a queue whose completion queue alone
 lies in a region it registered, which is what <code class="docutils literal notranslate"><span class="pre">XNVME_QUEUE_P2P_CQ_MIRROR</span></code> needs,
 and a GPU-issuing client asks the same way for <code class="docutils literal notranslate"><span class="pre">XNVME_QUEUE_SQ_HOSTMEM</span></code>: the
